@@ -1,10 +1,9 @@
 {
   "version": 2,
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "static",
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/", "destination": "/static/index.html" },
-    { "source": "/index.html", "destination": "/static/index.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",

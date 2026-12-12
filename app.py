@@ -864,11 +864,7 @@ def download_output_file(filename: str, name: Optional[str] = None):
 
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-
-
-@app.get("/")
-def index():
-    return FileResponse(STATIC_DIR / "index.html")
+app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="root_static")
 
 
 if __name__ == "__main__":
