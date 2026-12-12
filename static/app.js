@@ -1,4 +1,6 @@
 (() => {
+  const API_BASE = (window.VISION_API_BASE || "").replace(/\/+$/, "");
+  const apiUrl = (path) => `${API_BASE}${path}`;
   const IMAGE_EXTS = [".png", ".jpg", ".jpeg", ".webp"];
   const VIDEO_EXTS = [".mp4", ".mkv", ".avi", ".mov"];
 
@@ -261,7 +263,7 @@
   /* ---------------- Backend Metadata & Class Filter ---------------- */
   async function loadInfo() {
     try {
-      const res = await fetch("/api/info");
+      const res = await fetch(apiUrl("/api/info"));
       const info = await res.json();
       state.classes = info.exterior_classes || [];
       state.selectedClassIds = new Set(state.classes.map((c) => c.id));
@@ -494,7 +496,7 @@
       $("imageScanBeam").classList.remove("hidden");
 
       try {
-        const res = await fetch("/api/detect/image", { method: "POST", body: form });
+        const res = await fetch(apiUrl("/api/detect/image"), { method: "POST", body: form });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Detection failed.");
 
@@ -516,7 +518,7 @@
         $("resTime").textContent = `${data.inference_ms} ms`;
         $("resultStatusBadge").textContent = "Completed";
 
-        $("downloadPrimary").href = data.download_url;
+        $("downloadPrimary").href = apiUrl(data.download_url);
         $("downloadPrimary").setAttribute("download", data.download_name);
         $("downloadLabel").textContent = `Download ${data.download_name.split(".").pop().toUpperCase()}`;
         $("downloadSecondary").classList.add("hidden");
@@ -546,7 +548,7 @@
       $("vpTitle").textContent = "Uploading Video…";
 
       try {
-        const res = await fetch("/api/detect/video", { method: "POST", body: form });
+        const res = await fetch(apiUrl("/api/detect/video"), { method: "POST", body: form });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Video upload failed.");
         pollVideo(data.job_id);
@@ -562,7 +564,7 @@
   function pollVideo(jobId) {
     state.pollTimer = setInterval(async () => {
       try {
-        const res = await fetch(`/api/jobs/${jobId}`);
+        const res = await fetch(apiUrl(`/api/jobs/${jobId}`));
         const job = await res.json();
         if (!res.ok) throw new Error(job.detail || "Job tracking failed.");
 
@@ -585,7 +587,7 @@
 
         if (job.preview_img_url && job.live_ts) {
           $("livePreviewBox").classList.remove("hidden");
-          $("livePreviewImg").src = `${job.preview_img_url}?t=${job.live_ts}`;
+          $("livePreviewImg").src = `${apiUrl(job.preview_img_url)}?t=${job.live_ts}`;
         }
 
         if (job.status === "done") {
@@ -594,7 +596,7 @@
           $("detectBtn").disabled = false;
           $("videoProgressBox").classList.add("hidden");
           $("videoPlayer").classList.remove("hidden");
-          $("videoPlayer").src = `${job.video_preview_url}?t=${Date.now()}`;
+          $("videoPlayer").src = `${apiUrl(job.video_preview_url)}?t=${Date.now()}`;
           $("videoPlayer").load();
 
           $("resTotal").textContent = job.total_detections_sum || 0;
@@ -606,11 +608,11 @@
           $("resTime").textContent = `${job.elapsed_s}s`;
           $("resultStatusBadge").textContent = `${job.processing_fps} fps`;
 
-          $("downloadPrimary").href = job.download_url;
+          $("downloadPrimary").href = apiUrl(job.download_url);
           $("downloadPrimary").setAttribute("download", job.download_name);
           $("downloadLabel").textContent = `Download MP4 (${job.output_size_mb} MB)`;
           if (job.download_webm_url) {
-            $("downloadSecondary").href = job.download_webm_url;
+            $("downloadSecondary").href = apiUrl(job.download_webm_url);
             $("downloadSecondary").setAttribute("download", job.download_webm_name);
             $("downloadSecondary").classList.remove("hidden");
           }
@@ -679,7 +681,7 @@
   /* ---------------- Real Backend Analytics Dashboard ---------------- */
   async function refreshAnalytics() {
     try {
-      const res = await fetch("/api/analytics");
+      const res = await fetch(apiUrl("/api/analytics"));
       const data = await res.json();
 
       $("anImages").textContent = data.total_images;
