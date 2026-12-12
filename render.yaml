@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: vision-ai-object-detection
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /api/info
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "10000"
+      - key: MODEL_PATH
+        value: "/app/models/best (2).pt"
+      # Set MODEL_URL in the Render dashboard (secret/env var) to a direct download link
+      # for your best (2).pt file (e.g., Hugging Face Hub, Google Drive direct, S3, or GitHub Release asset).
+      - key: MODEL_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "https://exteriorobjectdetectionapp.vercel.app,http://127.0.0.1:8000,http://localhost:8000"
+      - key: MAX_IMAGE_MB
+        value: "25"
+      - key: MAX_VIDEO_MB
+        value: "250"

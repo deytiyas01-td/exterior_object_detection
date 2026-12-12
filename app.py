@@ -217,7 +217,19 @@ def record_analytics(
 # ---------- Load & Warm Up Model ----------
 print(f"[INFO] Loading model from {MODEL_PATH} on CPU ({CPU_THREADS} threads)...")
 if not MODEL_PATH.exists():
-    raise FileNotFoundError(f"Model file not found at {MODEL_PATH}")
+    _model_url = os.getenv("MODEL_URL", "").strip()
+    if _model_url:
+        import urllib.request
+
+        MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+        print(f"[INFO] Model not found locally. Downloading from MODEL_URL into {MODEL_PATH}...")
+        urllib.request.urlretrieve(_model_url, str(MODEL_PATH))
+        print("[INFO] Model download complete.")
+    else:
+        raise FileNotFoundError(
+            f"Model file not found at {MODEL_PATH}. "
+            "Set MODEL_PATH to your local weights or provide MODEL_URL in environment variables."
+        )
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 model = YOLO(str(MODEL_PATH))

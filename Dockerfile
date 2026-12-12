@@ -1,12 +1,11 @@
-# Production Dockerfile for VISION AI Python YOLO Backend
-# Deploy to Hugging Face Spaces (Docker), Render, Railway, or Fly.io
-# (PyTorch + Ultralytics + OpenCV + best (2).pt exceed Vercel's 250 MB serverless limit.)
+# Production CPU-optimized Dockerfile for Render / Hugging Face Spaces / Railway
+# Uses CPU-only PyTorch wheels to slash image size and build time (~4x smaller).
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=7860 \
-    HOST=0.0.0.0
+    HOST=0.0.0.0 \
+    PORT=10000
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 \
@@ -19,15 +18,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    torch torchvision \
+    && pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 COPY static ./static
 
-# Mount or copy your trained YOLO weights into /app/models/best (2).pt
-# and set MODEL_PATH=/app/models/best (2).pt as an environment variable.
 RUN mkdir -p /app/models /app/uploads /app/outputs
 
-EXPOSE 7860
+EXPOSE 10000
 
 CMD ["python", "app.py"]
