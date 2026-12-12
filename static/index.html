@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION AI — See Beyond the Ordinary</title>
+  <meta name="description" content="Intelligent object detection powered by YOLO. Transform images and videos into actionable visual intelligence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Three.js & Chart.js (gracefully loaded for 3D optical lens hero & real backend analytics charts) -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Floating Glass Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="VISION AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="currentColor" opacity="0.1"/>
+            <circle cx="14" cy="14" r="6.5" stroke="currentColor" stroke-width="2"/>
+            <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">VISION <span>AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#studio">Detection Studio</a>
+        <a href="#technology">Technology</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light or dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <a href="#studio" class="btn btn-primary btn-sm magnetic">Get Started</a>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION — Cinematic 3D Experience -->
+  <section class="hero" id="home">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="status-dot" id="heroStatusDot"></span>
+          <span id="heroModelBadge">YOLO Computer Vision Engine</span>
+        </div>
+        <h1 class="hero-title">See Beyond<br />the <span class="text-accent">Ordinary.</span></h1>
+        <p class="hero-subtitle">
+          Intelligent object detection powered by YOLO. Transform images and videos into actionable visual intelligence.
+        </p>
+        <div class="hero-cta">
+          <a href="#studio" class="btn btn-primary btn-lg magnetic">
+            Start Detecting
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#technology" class="btn btn-secondary btn-lg magnetic">Explore Technology</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <strong>23+</strong>
+            <span>Exterior Classes</span>
+          </div>
+          <div>
+            <strong>2D</strong>
+            <span>Precision Canvas</span>
+          </div>
+          <div>
+            <strong id="heroDeviceLabel">CPU</strong>
+            <span>Live Inference</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Three.js 3D AI Optical Lens -->
+      <div class="hero-visual reveal" id="heroVisual">
+        <canvas id="hero3dCanvas" aria-label="Interactive 3D AI optical camera lens"></canvas>
+        <div class="hero-visual-hint">Move cursor to inspect lens</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DETECTION STUDIO — Dark Workspace (#101827) -->
+  <section class="section studio-section" id="studio">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Detection Studio</span>
+        <h2 class="section-title">Precision 2D Object Detection.</h2>
+        <p class="section-desc">
+          Upload any exterior image or video. Detections are processed by your real YOLO model and rendered with crisp 2D bounding boxes.
+        </p>
+      </div>
+
+      <div class="studio-shell tilt-surface reveal">
+        <!-- Studio Toolbar / Tabs -->
+        <div class="studio-topbar">
+          <div class="segmented-tabs" role="tablist" aria-label="Detection mode">
+            <button type="button" class="seg-tab active" data-mode="image" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              Image Detection
+            </button>
+            <button type="button" class="seg-tab" data-mode="video" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2.5"/><path d="M17 9l5-3v12l-5-3z"/></svg>
+              Video Detection
+            </button>
+          </div>
+
+          <div class="studio-controls">
+            <label class="inline-control" title="Confidence threshold">
+              <span>Confidence</span>
+              <input type="range" id="confSlider" min="0.10" max="0.90" step="0.05" value="0.25" />
+              <strong id="confReadout">25%</strong>
+            </label>
+
+            <div class="preset-select-wrap" id="imagePresetWrap">
+              <select id="imageSizeSelect" aria-label="Image resolution">
+                <option value="480">Fast · 480px</option>
+                <option value="640" selected>Balanced · 640px</option>
+                <option value="960">HD · 960px</option>
+              </select>
+            </div>
+
+            <div class="preset-select-wrap hidden" id="videoPresetWrap">
+              <select id="videoPresetSelect" aria-label="Video speed preset">
+                <option value="6,480,854">Turbo · Skip 6</option>
+                <option value="4,480,960" selected>Fast · Skip 4</option>
+                <option value="2,480,1280">Balanced · Skip 2</option>
+                <option value="1,640,1280">Ultra · Every Frame</option>
+              </select>
+            </div>
+
+            <label class="coco-toggle" title="Include all 80 COCO classes instead of 23 exterior classes">
+              <input type="checkbox" id="allCocoCheckbox" />
+              <span>All 80 classes</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Studio Error Banner -->
+        <div class="studio-error hidden" id="studioError" role="alert"></div>
+
+        <!-- Studio Two-Column Workspace -->
+        <div class="studio-grid">
+          <!-- LEFT: Upload / 2D Canvas / Video Viewer -->
+          <div class="studio-left">
+            <!-- Upload Drop Zone -->
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp" hidden />
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 id="dropTitle">Drop an exterior image to analyze</h3>
+              <p id="dropDesc">Drag and drop or browse from your device · JPG, JPEG, PNG, WEBP</p>
+              <button type="button" class="btn btn-primary btn-sm magnetic" id="browseBtn">Browse Image</button>
+            </div>
+
+            <!-- Selected File Bar -->
+            <div class="selected-bar hidden" id="selectedBar">
+              <div class="selected-info">
+                <span class="file-tag" id="fileTag">PNG</span>
+                <div>
+                  <div class="selected-name" id="selectedName">image.png</div>
+                  <div class="selected-meta" id="selectedMeta">1.2 MB</div>
+                </div>
+              </div>
+              <div class="selected-actions">
+                <button type="button" class="btn btn-dark-ghost btn-sm" id="resetBtn">Reset</button>
+                <button type="button" class="btn btn-primary btn-sm magnetic" id="detectBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  <span id="detectBtnLabel">Detect Objects</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Genuine 2D Canvas Stage (Images) -->
+            <div class="canvas-stage hidden" id="imageCanvasStage">
+              <div class="stage-toolbar">
+                <div class="view-switch">
+                  <button type="button" class="view-pill active" data-view="annotated">Annotated</button>
+                  <button type="button" class="view-pill" data-view="original">Original</button>
+                </div>
+                <span class="stage-dim" id="stageDim">—</span>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="detectionCanvas"></canvas>
+                <div class="scanning-beam hidden" id="imageScanBeam"></div>
+              </div>
+            </div>
+
+            <!-- Video Processing & Playback Stage -->
+            <div class="video-stage hidden" id="videoStage">
+              <div class="video-progress-box hidden" id="videoProgressBox">
+                <div class="vp-head">
+                  <div>
+                    <strong id="vpTitle">Processing Video…</strong>
+                    <span id="vpSub">Initializing YOLO pipeline</span>
+                  </div>
+                  <span class="vp-pct" id="vpPct">0%</span>
+                </div>
+                <div class="vp-track"><div class="vp-fill" id="vpFill"></div></div>
+                <div class="vp-metrics">
+                  <div><span>Frames</span><strong id="vpFrames">0 / 0</strong></div>
+                  <div><span>Speed</span><strong id="vpFps">0 fps</strong></div>
+                  <div><span>Elapsed</span><strong id="vpElapsed">0s</strong></div>
+                  <div><span>ETA</span><strong id="vpEta">—</strong></div>
+                </div>
+                <div class="live-preview-box hidden" id="livePreviewBox">
+                  <img id="livePreviewImg" alt="Live detection frame" />
+                  <div class="scanning-beam"></div>
+                </div>
+              </div>
+              <video id="videoPlayer" class="hidden" controls playsinline preload="metadata"></video>
+            </div>
+          </div>
+
+          <!-- RIGHT: Professional Object Detection Result Panel -->
+          <aside class="studio-right">
+            <div class="panel-header">
+              <h3>Detection Results</h3>
+              <span class="panel-badge" id="resultStatusBadge">Idle</span>
+            </div>
+
+            <!-- KPIs -->
+            <div class="result-kpis">
+              <div class="rkpi">
+                <span>Objects</span>
+                <strong id="resTotal">0</strong>
+              </div>
+              <div class="rkpi">
+                <span>Classes</span>
+                <strong id="resClasses">0</strong>
+              </div>
+              <div class="rkpi">
+                <span>Avg Conf</span>
+                <strong id="resAvgConf">—</strong>
+              </div>
+              <div class="rkpi">
+                <span>Time</span>
+                <strong id="resTime">—</strong>
+              </div>
+            </div>
+
+            <!-- Export Actions -->
+            <div class="export-row hidden" id="exportRow">
+              <a class="btn btn-success btn-sm magnetic" id="downloadPrimary" href="#" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+                <span id="downloadLabel">Download Output</span>
+              </a>
+              <a class="btn btn-dark-ghost btn-sm hidden" id="downloadSecondary" href="#" download>WebM</a>
+            </div>
+
+            <!-- Individual Object / Class List -->
+            <div class="result-list-wrap">
+              <div class="list-head">
+                <span id="listTitle">Detected Objects</span>
+                <small id="listHint"></small>
+              </div>
+              <div class="result-list" id="resultList">
+                <div class="empty-state">
+                  <p>Upload an image or video and run detection to inspect bounding boxes, class labels, and confidence scores.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Collapsible Class Filter Strip -->
+        <details class="class-filter-details">
+          <summary>Filter Target Exterior Classes <span id="activeClassCount">(23 active)</span></summary>
+          <div class="class-chip-grid" id="classChipGrid"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TECHNOLOGY SECTION — 5-Step Animated Pipeline -->
+  <section class="section" id="technology">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Technology</span>
+        <h2 class="section-title">How Visual Intelligence Works.</h2>
+        <p class="section-desc">
+          A streamlined five-stage computer vision pipeline engineered for speed, accuracy, and real-time clarity.
+        </p>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="step-card reveal tilt-card">
+          <span class="step-num">01</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          </div>
+          <h3>Upload Image or Video</h3>
+          <p>Drop JPG, PNG, WEBP images or MP4, MKV, AVI videos directly into the secure workspace.</p>
+        </div>
+
+        <div class="step-card reveal tilt-card">
+          <span class="step-num">02</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+          </div>
+          <h3>YOLO Processes Input</h3>
+          <p>Your local PyTorch YOLO model executes optimized single-pass inference with smart frame skipping for video.</p>
+        </div>
+
+        <div class="step-card reveal tilt-card">
+          <span class="step-num">03</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <h3>Objects Are Identified</h3>
+          <p>Vehicles, humans, animals, traffic infrastructure, and outdoor objects are classified with calibrated confidence scores.</p>
+        </div>
+
+        <div class="step-card reveal tilt-card">
+          <span class="step-num">04</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V5a1 1 0 011-1h4M20 9V5a1 1 0 00-1-1h-4M4 15v4a1 1 0 001 1h4M20 15v4a1 1 0 01-1 1h-4"/></svg>
+          </div>
+          <h3>Bounding Boxes Generated</h3>
+          <p>Precise 2D coordinates are drawn onto a genuine HTML5 canvas layer with color-coded labels.</p>
+        </div>
+
+        <div class="step-card reveal tilt-card">
+          <span class="step-num">05</span>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          </div>
+          <h3>Results &amp; Export</h3>
+          <p>Inspect distributions, switch original vs. annotated views, log real analytics, and download high-res outputs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ANALYTICS DASHBOARD — 100% Real Backend Data -->
+  <section class="section analytics-section" id="analytics">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Analytics</span>
+        <h2 class="section-title">Live Detection Telemetry.</h2>
+        <p class="section-desc">
+          Powered directly by your backend inference logs — zero simulated or fabricated metrics.
+        </p>
+      </div>
+
+      <div class="analytics-kpis reveal">
+        <div class="akpi tilt-card">
+          <span>Images Processed</span>
+          <strong id="anImages">0</strong>
+        </div>
+        <div class="akpi tilt-card">
+          <span>Videos Processed</span>
+          <strong id="anVideos">0</strong>
+        </div>
+        <div class="akpi tilt-card">
+          <span>Objects Detected</span>
+          <strong id="anObjects">0</strong>
+        </div>
+        <div class="akpi tilt-card">
+          <span>Avg Confidence</span>
+          <strong id="anConf">0%</strong>
+        </div>
+        <div class="akpi tilt-card">
+          <span>Avg Process Time</span>
+          <strong id="anTime">0 ms</strong>
+        </div>
+        <div class="akpi tilt-card">
+          <span>Last Video FPS</span>
+          <strong id="anFps">—</strong>
+        </div>
+      </div>
+
+      <div class="charts-grid reveal">
+        <div class="chart-card tilt-card">
+          <h3>Object Class Distribution</h3>
+          <div class="chart-box"><canvas id="classChart"></canvas></div>
+        </div>
+        <div class="chart-card tilt-card">
+          <h3>Confidence Distribution</h3>
+          <div class="chart-box"><canvas id="confChart"></canvas></div>
+        </div>
+        <div class="chart-card tilt-card chart-wide">
+          <h3>Detection History &amp; Performance</h3>
+          <div class="chart-box chart-box-sm"><canvas id="historyChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT SECTION -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid reveal">
+      <div>
+        <span class="section-kicker">About VISION AI</span>
+        <h2 class="section-title">Built for Real-World Clarity.</h2>
+      </div>
+      <p class="about-text">
+        VISION AI pairs a custom Ultralytics YOLO detection backend with an Apple-inspired spatial interface. Every image and video is processed locally on your machine with full privacy, genuine 2D canvas precision, real persistent analytics, and fast download workflows.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-name">VISION <span>AI</span></div>
+        <p>Making visual intelligence accessible.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#studio">Detection Studio</a>
+        <a href="#technology">Technology</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="footer-copy">© 2026 VISION AI. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
