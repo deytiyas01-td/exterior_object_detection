@@ -16,7 +16,7 @@ services:
       # Set MODEL_URL in the Render dashboard (secret/env var) to a direct download link
       # for your best (2).pt file (e.g., Hugging Face Hub, Google Drive direct, S3, or GitHub Release asset).
       - key: MODEL_URL
-        sync: false
+        value: "https://github.com/deytiyas01-td/exterior_object_detection/releases/download/v1.0/best_2.pt"
       - key: ALLOWED_ORIGINS
         value: "https://exteriorobjectdetectionapp.vercel.app,http://127.0.0.1:8000,http://localhost:8000"
       - key: MAX_IMAGE_MB
